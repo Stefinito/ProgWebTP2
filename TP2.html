@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link type = "text/css" rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.1.0/ckeditor5.css">
+	<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+
+<style >
+	
+	input, button, textarea, select {width: 150px;display:block;margin-bottom:10px;box-sizing: border-box;}
+
+	/* email correct */
+input:valid{
+border:2px solid green;
+}
+
+/* email incorrect */
+input:invalid{
+border:2px solid red;
+}
+
+.main-container {
+                width: 795px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+</style>
+
+
+
+</head>
+<body>
+
+<!--<form action="answer.php" method="get">
+	<input type="text" name="nom" placeholder="nom">
+	<select name="listChoice" size="1">
+		<option>150px </option>
+	</select>
+	<textarea>Gchamp</textarea>
+	<button>button </button>
+</form>	
+
+-->
+
+
+
+<fieldset>
+	<legend>Qui etes vous?</legend>
+<span class="champ1">Last name</span><input type="text" name="lastname" placeholder="Your name" required><br>
+<input type="date" name="naissance">
+<input type="text" name="nom" placeholder="nom">
+<input type="text" name="prenom" placeholder="prenom">
+<input type="email" name="nom" placeholder="mail" pattern="[a-z]{21}">
+
+<!--
+<label for="NEIN" >Non</label>
+<input type="radio" name="Premradio" id="NEIN" value="non">
+
+-->
+
+
+<label for="si" >Oui</label> <!--cliquer direct sur le text "oui" pour cloquer sur radio -->
+<input type="radio" name="Premradio" id="si" value="oui">
+
+
+
+
+<label for="option1" >chocolat</label>
+<input type="checkbox" name="PremCheck[]" id="option1" value="chocolat">
+<!-- name="nom[]" permet d'avoir 'enssemble des cases cochés SINON prend que la dernieres cochée'  -->
+
+<label for="option2" >fruits</label>
+<input type="checkbox" name="PremCheck[]" id="option2" value="fruits">
+
+<label for="option3" >café</label>
+<input type="checkbox" name="PremCheck[]" id="option3" value="café">
+
+</fieldset>
+
+<fieldset>
+
+<legend>Question 1</legend>
+<p>Quel langage est utilisé pour structurer une page web ?</p>
+
+<input type="radio" id="html" name="q1">
+<label for="html">HTML</label>
+
+<input type="radio" id="python" name="q1">
+<label for="python">Python</label>
+
+<input type="radio" id="java" name="q1">
+<label for="java">Java</label>
+
+</fieldset>
+
+<fieldset>
+<legend>V OU F: CSS est utilisé pour coder des sites web</legend>
+
+<input type="radio" name="Premradio" id="oui" value="oui">
+<label for="oui">Oui</label>
+
+<input type="radio" name="Premradio" id="non" value="non">
+<label for="non">Non</label>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Langauges en programation WEB</legend>
+
+
+<label for="lang_python">Python</label>
+<input type="checkbox" name="lang[]" id="lang_python" value="python">
+
+<label for="lang_java">Java</label>
+<input type="checkbox" name="lang[]" id="lang_java" value="java">
+
+<label for="lang_html">HTML</label>
+<input type="checkbox" name="lang[]" id="lang_html" value="html">
+
+
+<select name="listChoice" size="1" multiple >
+    <optgroup label="Languages"> </optgroup>
+    <option value="hat">CSS</option>
+	<option value="hat">HASKELL</option>
+
+</select>
+</fieldset>
+<textarea>Expliquer l'utilité du JAVA</textarea>
+
+
+<div class="main-container">
+            <div id="editor">
+                <p>Coder page qui montre un site simple avec un titre</p>
+            </div>
+		</div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.1.0/ckeditor5.js",
+                    "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.1.0/"
+                }
+            }
+        </script>
+        <script type="module">
+            import {
+                ClassicEditor,
+                Essentials,
+                Paragraph,
+                Bold,
+                Italic,
+                Font
+            } from 'ckeditor5';
+
+            ClassicEditor
+                .create( document.querySelector( '#editor' ), {
+                    plugins: [ Essentials, Paragraph, Bold, Italic, Font ],
+                    toolbar: [
+						'undo', 'redo', '|', 'bold', 'italic', '|',
+						'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
+                    ]
+                } )
+                .then( editor => {
+                    window.editor = editor;
+                } )
+                .catch( error => {
+                    console.error( error );
+                } );
+        </script>
+        <!-- A friendly reminder to run on a server, remove this during the integration. -->
+        <script>
+		        window.onload = function() {
+		            if ( window.location.protocol === "file:" ) {
+		                alert( "This sample requires an HTTP server. Please serve this file with a web server." );
+		            }
+		        };
+		</script>
+	
+
+	<textarea name="editor1"></textarea>
+<script>
+//instance textarea => Editeur de texte enrichi
+theEditor=CKEDITOR.replace( 'editor1' );
+//Ecriture d'un contenu
+codeHTML="<b>commentaires</b>";
+theEditor.setData(codeHTML);
+</script>	
+
+
+<form action="sentData.php" method = "get" > </form>
+    <button>Envoyer </button>
+
+</body>
+</html>
